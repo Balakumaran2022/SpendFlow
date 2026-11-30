@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { createExpense, updateExpense } from '../../services/api';
+import { createExpense, updateExpense, fetchExpenses, getCachedExpensesLocally } from '../../services/api';
 import { getLocalDateString, getLocalTimeString } from '@/lib/utils';
 import { 
   Utensils, Plane, ShoppingBag, FileText, HeartPulse, Film, MoreHorizontal, Plus, Tag, X, Calendar, Clock
@@ -25,8 +25,33 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [customCategoryInput, setCustomCategoryInput] = useState('');
   const [customCategories, setCustomCategories] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('spendflow_custom_cats') || '[]'); } catch { return []; }
+    const defaultNames = DEFAULT_CATEGORIES.map(c => c.value);
+    let localCats = [];
+    try { localCats = JSON.parse(localStorage.getItem('spendflow_custom_cats') || '[]'); } catch { localCats = []; }
+    const dbCats = getCachedExpensesLocally()
+      .map(e => e.category)
+      .filter(c => c && !defaultNames.includes(c));
+    return [...new Set([...localCats, ...dbCats])];
   });
+
+  // Sync custom categories across devices from MongoDB expenses whenever form opens
+  useEffect(() => {
+    if (!isOpen) return;
+    const defaultNames = DEFAULT_CATEGORIES.map(c => c.value);
+    const syncFromExpenses = (list = []) => {
+      const dbCats = list.map(e => e.category).filter(c => c && !defaultNames.includes(c));
+      if (dbCats.length === 0) return;
+      setCustomCategories(prev => {
+        const merged = [...new Set([...prev, ...dbCats])];
+        localStorage.setItem('spendflow_custom_cats', JSON.stringify(merged));
+        return merged;
+      });
+    };
+    syncFromExpenses(getCachedExpensesLocally());
+    fetchExpenses().then(res => {
+      if (res?.data) syncFromExpenses(res.data);
+    }).catch(() => {});
+  }, [isOpen]);
   const [formData, setFormData] = useState({
     title: '',
     amount: '',

@@ -166,7 +166,19 @@ export function ExpenseFilters({
             <SelectTrigger className="w-full md:w-44 bg-slate-50 dark:bg-slate-900 border-slate-200/80 dark:border-slate-700 hover:bg-slate-100/70 dark:hover:bg-slate-800 rounded-xl h-11 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-medium transition-colors shadow-none px-3">
               <div className="flex items-center gap-2 truncate">
                 <Calendar className="w-4 h-4 text-purple-600 dark:text-purple-400 flex-shrink-0" />
-                <SelectValue placeholder="All Time" />
+                <span className="truncate">
+                  {{
+                    'All Time': 'All Time',
+                    today: 'Today',
+                    yesterday: 'Yesterday',
+                    week: 'Past 7 Days',
+                    past30: 'Past 30 Days',
+                    month: 'This Month',
+                    year: 'This Year',
+                    specific_date: 'Specific Date',
+                    custom: 'Custom Range',
+                  }[filters.timeframe] || 'All Time'}
+                </span>
               </div>
             </SelectTrigger>
             <SelectContent className="bg-white dark:bg-slate-900 z-[100] shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl p-1.5 min-w-[185px]">

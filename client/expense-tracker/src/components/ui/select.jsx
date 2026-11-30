@@ -41,7 +41,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/80 py-2 px-3.5 text-sm whitespace-nowrap transition-all outline-none select-none hover:bg-slate-100/70 focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50 font-medium text-slate-800",
+        "flex w-fit items-center justify-between gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/80 dark:bg-slate-900 py-2 px-3.5 text-sm whitespace-nowrap transition-all outline-none select-none hover:bg-slate-100/70 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-blue-500/20 disabled:cursor-not-allowed disabled:opacity-50 font-medium text-slate-800 dark:text-slate-100",
         className
       )}
       {...props}>
@@ -77,7 +77,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-60 min-w-44 origin-top overflow-x-hidden overflow-y-auto rounded-2xl bg-white text-slate-800 shadow-2xl border border-slate-200/90 p-1.5 duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "relative isolate z-50 max-h-60 min-w-44 origin-top overflow-x-hidden overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shadow-2xl border border-slate-200/90 dark:border-slate-800 p-1.5 duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             className
           )}
           {...props}>
@@ -109,7 +109,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl py-2 px-3 text-sm font-medium outline-none select-none transition-colors hover:bg-slate-100/80 focus:bg-slate-100/80 data-highlighted:bg-slate-100 text-slate-700 data-[state=checked]:bg-blue-50 data-[state=checked]:text-blue-600 data-[state=checked]:font-semibold",
+        "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl py-2 px-3 text-sm font-medium outline-none select-none transition-colors hover:bg-slate-100/80 dark:hover:bg-slate-800 focus:bg-slate-100/80 dark:focus:bg-slate-800 data-highlighted:bg-slate-100 dark:data-highlighted:bg-slate-800 text-slate-700 dark:text-slate-200 data-[state=checked]:bg-blue-50 dark:data-[state=checked]:bg-blue-950/50 data-[state=checked]:text-blue-600 dark:data-[state=checked]:text-blue-400 data-[state=checked]:font-semibold",
         className
       )}
       {...props}>
