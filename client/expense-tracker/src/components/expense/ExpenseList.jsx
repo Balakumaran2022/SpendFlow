@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ExpenseCard } from './ExpenseCard';
 import { EmptyState } from '../common/EmptyState';
 import { deleteExpense } from '../../services/api';
@@ -8,6 +8,10 @@ const PAGE_SIZE = 10;
 
 export function ExpenseList({ expenses, onRefresh }) {
   const [page, setPage] = useState(1);
+
+  useEffect(() => {
+    setPage(1);
+  }, [expenses?.length]);
 
   if (!expenses?.length) {
     return <EmptyState />;

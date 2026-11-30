@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { createExpense, updateExpense } from '../../services/api';
+import { getLocalDateString, getLocalTimeString } from '@/lib/utils';
 import { 
-  Utensils, Plane, ShoppingBag, FileText, HeartPulse, Film, MoreHorizontal, Plus, Tag, X
+  Utensils, Plane, ShoppingBag, FileText, HeartPulse, Film, MoreHorizontal, Plus, Tag, X, Calendar, Clock
 } from "lucide-react";
 
 const DEFAULT_CATEGORIES = [
@@ -31,7 +32,8 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
     amount: '',
     category: '',
     description: '',
-    date: new Date().toISOString().split('T')[0]
+    date: getLocalDateString(),
+    time: getLocalTimeString()
   });
 
   const isEditMode = Boolean(initialData);
@@ -40,6 +42,11 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
     ...customCategories.map(c => ({ value: c, icon: Tag, color: 'text-indigo-500' }))
   ];
 
+  // Include initialData.category if it's a custom category not yet in localStorage
+  if (initialData?.category && !allCategories.some(c => c.value === initialData.category)) {
+    allCategories.push({ value: initialData.category, icon: Tag, color: 'text-indigo-500' });
+  }
+
   useEffect(() => {
     if (initialData) {
       setFormData({
@@ -47,12 +54,18 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
         amount: initialData.amount || '',
         category: initialData.category || '',
         description: initialData.description || '',
-        date: initialData.date
-          ? new Date(initialData.date).toISOString().split('T')[0]
-          : new Date().toISOString().split('T')[0]
+        date: initialData.date ? getLocalDateString(initialData.date) : getLocalDateString(),
+        time: initialData.date ? getLocalTimeString(initialData.date) : getLocalTimeString(),
       });
     } else {
-      setFormData({ title: '', amount: '', category: '', description: '', date: new Date().toISOString().split('T')[0] });
+      setFormData({
+        title: '',
+        amount: '',
+        category: '',
+        description: '',
+        date: getLocalDateString(),
+        time: getLocalTimeString(),
+      });
     }
     setShowCustomInput(false);
     setCustomCategoryInput('');
@@ -92,7 +105,8 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
   const isAmountValid = Boolean(formData.amount !== '' && !isNaN(formData.amount) && Number(formData.amount) > 0);
   const isCategoryValid = Boolean(formData.category && formData.category.trim() !== '');
   const isDateValid = Boolean(formData.date);
-  const isFormValid = isTitleValid && isAmountValid && isCategoryValid && isDateValid;
+  const isTimeValid = Boolean(formData.time);
+  const isFormValid = isTitleValid && isAmountValid && isCategoryValid && isDateValid && isTimeValid;
   const isSaveDisabled = loading || !isFormValid;
 
   const handleSubmit = async (e) => {
@@ -100,21 +114,33 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
     if (!isFormValid) return;
     try {
       setLoading(true);
-      // Parse as local noon to avoid timezone boundary shift (safe for IST UTC+5:30)
       const [yr, mo, dy] = formData.date.split('-').map(Number);
-      const localNoon = new Date(yr, mo - 1, dy, 12, 0, 0);
+      const [hr, min] = (formData.time || '12:00').split(':').map(Number);
+      const localDateTime = new Date(yr, mo - 1, dy, hr, min, 0);
+
       const payload = {
-        ...formData,
+        title: formData.title.trim(),
         amount: Number(formData.amount),
-        date: localNoon.toISOString(),
+        category: formData.category,
+        description: formData.description,
+        date: localDateTime.toISOString(),
       };
+
       if (isEditMode) {
         await updateExpense(initialData._id || initialData.id, payload);
       } else {
         await createExpense(payload);
       }
+
       if (!isEditMode) {
-        setFormData({ title: '', amount: '', category: '', description: '', date: new Date().toISOString().split('T')[0] });
+        setFormData({
+          title: '',
+          amount: '',
+          category: '',
+          description: '',
+          date: getLocalDateString(),
+          time: getLocalTimeString(),
+        });
       }
       window.dispatchEvent(new Event('expenseAdded'));
       if (onRefresh) onRefresh();
@@ -129,23 +155,23 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[440px] bg-white text-slate-900 border-slate-200 shadow-2xl rounded-2xl p-6">
+      <DialogContent className="w-[calc(100vw-1.5rem)] sm:max-w-[460px] bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-slate-800 shadow-2xl rounded-2xl p-4 sm:p-6 max-h-[90dvh] overflow-y-auto">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
-            <DialogTitle className="text-xl font-bold text-slate-900">
+            <DialogTitle className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100">
               {isEditMode ? "Edit Expense" : "Add New Expense"}
             </DialogTitle>
-            <DialogDescription className="text-slate-500 text-xs mt-1">
+            <DialogDescription className="text-slate-500 dark:text-slate-400 text-xs mt-1">
               {isEditMode
-                ? "Update the details of your expense below."
-                : "Enter the details of your expense. Past dates are allowed."}
+                ? "Update the expense details, date, and time below."
+                : "Enter expense details. Past dates & exact time are supported."}
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-4 py-4">
+          <div className="grid gap-3.5 py-4">
             {/* Title */}
             <div className="grid gap-1.5">
-              <label htmlFor="title" className="text-xs font-semibold text-slate-700">
+              <label htmlFor="title" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                 Title <span className="text-red-500">*</span>
               </label>
               <Input
@@ -154,14 +180,14 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
                 onChange={handleChange}
                 required
                 placeholder="e.g. Team Lunch / Grocery"
-                className="bg-slate-50 border-slate-200 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11"
+                className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11"
               />
             </div>
 
-            {/* Amount + Date side by side */}
-            <div className="grid grid-cols-2 gap-3">
+            {/* Amount + Category */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="grid gap-1.5">
-                <label htmlFor="amount" className="text-xs font-semibold text-slate-700">
+                <label htmlFor="amount" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Amount (₹) <span className="text-red-500">*</span>
                 </label>
                 <Input
@@ -173,89 +199,108 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
                   min="0.01"
                   step="0.01"
                   placeholder="0.00"
-                  className="bg-slate-50 border-slate-200 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11 font-semibold"
+                  className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11 font-semibold"
                 />
               </div>
+
+              {/* Category */}
               <div className="grid gap-1.5">
-                <label htmlFor="date" className="text-xs font-semibold text-slate-700">
+                <label htmlFor="category" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  Category <span className="text-red-500">*</span>
+                </label>
+                {showCustomInput ? (
+                  <div className="flex gap-1.5">
+                    <Input
+                      autoFocus
+                      value={customCategoryInput}
+                      onChange={e => setCustomCategoryInput(e.target.value)}
+                      onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleAddCustomCategory())}
+                      placeholder="e.g. Gym..."
+                      className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-xl h-11 flex-1"
+                    />
+                    <Button type="button" onClick={handleAddCustomCategory}
+                      className="rounded-xl h-11 px-2.5 bg-blue-600 text-white hover:bg-blue-700 shrink-0">
+                      <Plus className="w-4 h-4" />
+                    </Button>
+                    <Button type="button" variant="ghost" onClick={() => setShowCustomInput(false)}
+                      className="rounded-xl h-11 px-2.5 text-slate-500 shrink-0">
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <Select value={formData.category} onValueChange={handleCategoryChange} required>
+                    <SelectTrigger className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-xl h-11 px-3.5 text-slate-800 dark:text-slate-100 font-medium">
+                      <SelectValue placeholder="Select category" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-white dark:bg-slate-900 z-[100] shadow-2xl border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-2xl p-1.5 min-w-[200px]">
+                      {allCategories.map(({ value, icon: Icon, color }) => (
+                        <SelectItem key={value} value={value} className="rounded-xl cursor-pointer py-2 px-3 hover:bg-slate-100 dark:hover:bg-slate-800">
+                          <span className="flex items-center justify-between gap-2 w-full">
+                            <span className="flex items-center gap-2">
+                              <Icon className={`w-4 h-4 ${color}`} />
+                              {value}
+                            </span>
+                            {customCategories.includes(value) && (
+                              <span
+                                onClick={e => { e.stopPropagation(); handleRemoveCustomCategory(value); }}
+                                className="ml-2 text-slate-400 hover:text-red-500 cursor-pointer"
+                                title="Remove custom category"
+                              >
+                                <X className="w-3 h-3" />
+                              </span>
+                            )}
+                          </span>
+                        </SelectItem>
+                      ))}
+                      <SelectItem value="__add_custom__" className="rounded-xl cursor-pointer py-2 px-3 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold">
+                        <span className="flex items-center gap-2">
+                          <Plus className="w-4 h-4 text-blue-500" />
+                          Add Custom Category
+                        </span>
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                )}
+              </div>
+            </div>
+
+            {/* Date + Time side by side */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="grid gap-1.5">
+                <label htmlFor="date" className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-blue-500" />
                   Date <span className="text-red-500">*</span>
                 </label>
                 <Input
                   id="date"
                   type="date"
                   value={formData.date}
-                  max={new Date().toISOString().split('T')[0]}
+                  max={getLocalDateString()}
                   onChange={handleChange}
                   required
-                  className="bg-slate-50 border-slate-200 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11"
+                  className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11"
+                />
+              </div>
+
+              <div className="grid gap-1.5">
+                <label htmlFor="time" className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-purple-500" />
+                  Time <span className="text-red-500">*</span>
+                </label>
+                <Input
+                  id="time"
+                  type="time"
+                  value={formData.time}
+                  onChange={handleChange}
+                  required
+                  className="bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-11"
                 />
               </div>
             </div>
 
-            {/* Category */}
-            <div className="grid gap-1.5">
-              <label htmlFor="category" className="text-xs font-semibold text-slate-700">
-                Category <span className="text-red-500">*</span>
-              </label>
-              {showCustomInput ? (
-                <div className="flex gap-2">
-                  <Input
-                    autoFocus
-                    value={customCategoryInput}
-                    onChange={e => setCustomCategoryInput(e.target.value)}
-                    onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), handleAddCustomCategory())}
-                    placeholder="e.g. Gym, Petrol..."
-                    className="bg-slate-50 border-slate-200 rounded-xl h-11 flex-1"
-                  />
-                  <Button type="button" onClick={handleAddCustomCategory}
-                    className="rounded-xl h-11 px-3 bg-blue-600 text-white hover:bg-blue-700">
-                    <Plus className="w-4 h-4" />
-                  </Button>
-                  <Button type="button" variant="ghost" onClick={() => setShowCustomInput(false)}
-                    className="rounded-xl h-11 px-3 text-slate-500">
-                    <X className="w-4 h-4" />
-                  </Button>
-                </div>
-              ) : (
-                <Select value={formData.category} onValueChange={handleCategoryChange} required>
-                  <SelectTrigger className="bg-slate-50 border-slate-200 rounded-xl h-11 px-3.5 text-slate-800 font-medium">
-                    <SelectValue placeholder="Select a category" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white z-[100] shadow-2xl border border-slate-200 text-slate-800 rounded-2xl p-1.5 min-w-[200px]">
-                    {allCategories.map(({ value, icon: Icon, color }) => (
-                      <SelectItem key={value} value={value} className="rounded-xl cursor-pointer py-2 px-3 hover:bg-slate-100">
-                        <span className="flex items-center justify-between gap-2 w-full">
-                          <span className="flex items-center gap-2">
-                            <Icon className={`w-4 h-4 ${color}`} />
-                            {value}
-                          </span>
-                          {customCategories.includes(value) && (
-                            <span
-                              onClick={e => { e.stopPropagation(); handleRemoveCustomCategory(value); }}
-                              className="ml-2 text-slate-400 hover:text-red-500 cursor-pointer"
-                              title="Remove custom category"
-                            >
-                              <X className="w-3 h-3" />
-                            </span>
-                          )}
-                        </span>
-                      </SelectItem>
-                    ))}
-                    {/* Add Custom option */}
-                    <SelectItem value="__add_custom__" className="rounded-xl cursor-pointer py-2 px-3 hover:bg-blue-50 text-blue-600 font-semibold">
-                      <span className="flex items-center gap-2">
-                        <Plus className="w-4 h-4 text-blue-500" />
-                        Add Custom Category
-                      </span>
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              )}
-            </div>
-
             {/* Notes */}
             <div className="grid gap-1.5">
-              <label htmlFor="description" className="text-xs font-semibold text-slate-700 flex items-center justify-between">
+              <label htmlFor="description" className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-between">
                 <span>Notes / Description</span>
                 <span className="text-[10px] text-slate-400 font-normal">(Optional)</span>
               </label>
@@ -264,13 +309,13 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
                 value={formData.description}
                 onChange={handleChange}
                 placeholder="Add optional notes..."
-                className="resize-none bg-slate-50 border-slate-200 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-20 text-xs"
+                className="resize-none bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-2 focus-visible:ring-blue-500/20 rounded-xl h-20 text-xs"
               />
             </div>
           </div>
 
-          <DialogFooter className="gap-2 sm:gap-0">
-            <Button type="button" variant="outline" onClick={onClose} className="rounded-xl border-slate-200" disabled={loading}>
+          <DialogFooter className="gap-2 sm:gap-2 pt-2">
+            <Button type="button" variant="outline" onClick={onClose} className="rounded-xl border-slate-200 dark:border-slate-700 dark:text-slate-300 h-11" disabled={loading}>
               Cancel
             </Button>
             <Button
@@ -279,9 +324,9 @@ export function ExpenseForm({ isOpen, onClose, onRefresh, initialData }) {
               style={
                 isSaveDisabled
                   ? { backgroundColor: '#cbd5e1', color: '#64748b', cursor: 'not-allowed', opacity: 0.6 }
-                  : { backgroundColor: '#2563eb', color: '#ffffff', cursor: 'pointer' }
+                  : { background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', color: '#ffffff', cursor: 'pointer' }
               }
-              className="rounded-xl font-bold transition-all border-0 shadow-sm"
+              className="rounded-xl font-bold transition-all border-0 shadow-md h-11 px-5"
             >
               {loading ? "Saving..." : (isEditMode ? "Save Changes" : "Save Expense")}
             </Button>
