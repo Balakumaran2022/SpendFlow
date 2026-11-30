@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { User as UserIcon, Mail, Lock, Database, UserPlus, AlertCircle, ArrowLeft, DatabaseZap, Eye, EyeOff, ShieldAlert, LogIn } from 'lucide-react';
+import { ExpensioLogo } from '../components/common/ExpensioLogo';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -134,16 +135,11 @@ export default function Register() {
         
         {/* Header */}
         <div className="text-center space-y-1.5">
-          <div 
-            style={{ backgroundColor: '#2563eb', color: '#ffffff' }}
-            className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-md shadow-blue-500/30 mb-1 mx-auto"
-          >
-            <UserPlus className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" style={{ color: '#ffffff' }} />
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
-            Create Account
+          <ExpensioLogo size="lg" showText={false} className="mx-auto mb-1" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+            Join Expensio
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">Register your personal expense workspace</p>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Register your personal expense workspace</p>
         </div>
 
         {/* Top Prominent Error Notification */}

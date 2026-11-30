@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Search, LogOut, Wallet, Sun, Moon } from 'lucide-react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Search, LogOut, Sun, Moon } from 'lucide-react';
 import { Input } from '../ui/input';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { ExpensioLogo } from '../common/ExpensioLogo';
 
 export function Navbar() {
   const { user, logout } = useAuth();
@@ -24,18 +25,9 @@ export function Navbar() {
           
           {/* Logo & Brand Title - Always Visible */}
           <div className="flex items-center gap-2 sm:gap-6 shrink-0">
-            <div className="flex items-center gap-2">
-              <div
-                style={{ background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', color: '#ffffff' }}
-                className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center shadow-md shadow-blue-500/30 shrink-0"
-              >
-                <Wallet className="w-5 h-5 stroke-[2.5]" style={{ color: '#ffffff' }} />
-              </div>
-              <span className="text-base sm:text-xl font-extrabold tracking-tight"
-                style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-                SpendFlow
-              </span>
-            </div>
+            <Link to="/" className="focus:outline-none">
+              <ExpensioLogo size="md" />
+            </Link>
 
             {/* Global Search */}
             <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center relative w-64">

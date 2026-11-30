@@ -136,7 +136,7 @@ export default function Reports() {
     if (!filteredExpenses.length) return;
     const doc = new jsPDF();
     doc.setFontSize(22); doc.setTextColor(37, 99, 235);
-    doc.text("SpendFlow Financial Report", 14, 20);
+    doc.text("Expensio Financial Report", 14, 20);
     doc.setFontSize(10); doc.setTextColor(100, 116, 139);
     const rangeLabel = preset === 'all' ? 'All Time'
       : preset === 'custom' ? `${customFrom} to ${customTo}`
@@ -185,9 +185,9 @@ export default function Reports() {
     const pageCount = doc.internal.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
       doc.setPage(i); doc.setFontSize(8); doc.setTextColor(148, 163, 184);
-      doc.text(`SpendFlow - Page ${i} of ${pageCount}`, 14, doc.internal.pageSize.height - 10);
+      doc.text(`Expensio - Page ${i} of ${pageCount}`, 14, doc.internal.pageSize.height - 10);
     }
-    doc.save(`SpendFlow_Report_${new Date().toISOString().slice(0, 10)}.pdf`);
+    doc.save(`Expensio_Report_${new Date().toISOString().slice(0, 10)}.pdf`);
   };
 
   return (

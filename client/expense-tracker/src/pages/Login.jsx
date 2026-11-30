@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Mail, Lock, LogIn, AlertCircle, ArrowRight, Wallet, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, LogIn, AlertCircle, ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ExpensioLogo } from '../components/common/ExpensioLogo';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -33,19 +34,9 @@ export default function Login() {
       <div className="w-full max-w-sm sm:max-w-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-xl space-y-5 sm:space-y-6 my-auto overflow-hidden">
         
         {/* App Logo & Header */}
-        <div className="text-center space-y-1.5 sm:space-y-2">
-          <div 
-            style={{ background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)', color: '#ffffff' }}
-            className="inline-flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shadow-md shadow-blue-500/30 mb-1 sm:mb-2 mx-auto"
-          >
-            <Wallet className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.5]" style={{ color: '#ffffff' }} />
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight"
-            style={{ background: 'linear-gradient(135deg, #2563eb, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-            SpendFlow
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sign in to manage your expense tracker</p>
+        <div className="text-center space-y-2">
+          <ExpensioLogo size="lg" stacked className="mx-auto" />
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Sign in to manage your personal finances</p>
         </div>
 
         {/* Error notification */}

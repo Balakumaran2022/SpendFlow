@@ -70,7 +70,7 @@ export default function More() {
       <div className="p-4 rounded-2xl bg-slate-100/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/40 flex items-start gap-3">
         <Sparkles className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
         <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1">
-          <p className="font-semibold text-slate-900 dark:text-slate-100">SpendFlow Tip</p>
+          <p className="font-semibold text-slate-900 dark:text-slate-100">Expensio Tip</p>
           <p>
             You can set monthly budgets anytime to keep spending under control. Use Bulk Delete when cleaning up test or duplicate records.
           </p>

@@ -1,8 +1,9 @@
 {
-  "short_name": "SpendFlow",
-  "name": "SpendFlow — Smart Expense Tracker",
-  "description": "Track your expenses smartly with SpendFlow",
+  "short_name": "Expensio",
+  "name": "Expensio — Smart Expense Tracker",
+  "description": "Track your expenses smartly with Expensio",
   "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any maskable" },
     { "src": "/favicon.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" },
     { "src": "/logo.png",    "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
   ],
