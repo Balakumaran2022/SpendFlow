@@ -16,7 +16,7 @@ export function Sidebar({ onAddExpense }) {
   ];
 
   return (
-    <aside className="w-64 bg-slate-50/70 dark:bg-slate-900/80 border-r border-slate-200 dark:border-slate-800 hidden md:flex flex-col min-h-[calc(100vh-4rem)] p-4 justify-between transition-colors duration-200">
+    <aside className="w-64 bg-white dark:bg-[#0D1527] border-r border-[var(--border-subtle)] hidden md:flex flex-col min-h-[calc(100vh-4rem)] p-4 justify-between transition-colors duration-200">
       <div className="space-y-4">
         {/* Add Expense Desktop Sidebar Action */}
         <button

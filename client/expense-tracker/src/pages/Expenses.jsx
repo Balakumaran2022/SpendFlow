@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { ExpenseList } from "../components/expense/ExpenseList";
 import { ExpenseFilters } from "../components/expense/ExpenseFilters";
 import { PageHeader } from "../components/common/PageHeader";
+import { ExpenseListSkeleton } from "../components/common/Loader";
 import { fetchExpenses, getCachedExpensesLocally } from "../services/api";
 import { filterExpenses } from "@/lib/utils";
 
@@ -78,7 +79,7 @@ export default function Expenses() {
       <ExpenseFilters filters={filters} setFilters={setFilters} extraCategories={extraCategories} />
 
       {loading ? (
-        <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">Loading your expenses...</div>
+        <ExpenseListSkeleton count={5} />
       ) : (
         <ExpenseList expenses={filteredExpenses} onRefresh={() => loadExpenses(true)} />
       )}

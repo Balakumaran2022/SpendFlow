@@ -19,7 +19,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 w-full shadow-xs transition-colors duration-200">
+    <nav className="bg-white dark:bg-[#101A2D] border-b border-[var(--border-subtle)] sticky top-0 z-40 w-full shadow-xs transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6">
         <div className="flex justify-between items-center h-14 sm:h-16 gap-2">
           
@@ -31,12 +31,12 @@ export function Navbar() {
 
             {/* Global Search */}
             <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center relative w-64">
-              <Search className="w-4 h-4 absolute left-3 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 text-[#64748B] dark:text-[#94A3B8]" />
               <Input 
                 value={globalSearch}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Search expenses..." 
-                className="pl-9 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus-visible:ring-blue-500/20 rounded-full h-9 text-xs sm:text-sm"
+                className="pl-9 bg-[#F8FAFC] dark:bg-[#080D1B]/60 border-[var(--border-subtle)] text-[#0F172A] dark:text-[#F8FAFC] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus-visible:ring-blue-500/20 rounded-full h-9 text-xs sm:text-sm"
               />
             </form>
           </div>
@@ -49,7 +49,7 @@ export function Navbar() {
               onClick={toggle}
               aria-label={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
               title={theme === 'dark' ? 'Switch to Light' : 'Switch to Dark'}
-              className="h-8 sm:h-9 w-8 sm:w-9 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-amber-400 transition-all cursor-pointer"
+              className="h-8 sm:h-9 w-8 sm:w-9 rounded-full flex items-center justify-center border border-[var(--border-subtle)] bg-[#F8FAFC] dark:bg-[#162238] hover:bg-slate-100 dark:hover:bg-[#1B2940] text-[#64748B] dark:text-amber-400 transition-all cursor-pointer"
             >
               {theme === 'dark' ? (
                 <Sun className="w-4 h-4" />
@@ -62,7 +62,7 @@ export function Navbar() {
               <>
                 {/* 1. User Profile Pill */}
                 <div 
-                  className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center gap-1.5 text-xs font-bold max-w-[120px] sm:max-w-[170px] shrink-0"
+                  className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full border border-[var(--border-subtle)] bg-[#F8FAFC] dark:bg-[#162238] text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-1.5 text-xs font-bold max-w-[120px] sm:max-w-[170px] shrink-0"
                 >
                   <div 
                     style={{ backgroundColor: '#2563eb', color: '#ffffff' }}

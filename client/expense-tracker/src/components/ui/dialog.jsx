@@ -57,7 +57,7 @@ function DialogContent({
         <DialogPrimitive.Popup
           data-slot="dialog-content"
           className={cn(
-            "relative w-full max-w-[calc(100%-1rem)] sm:max-w-md gap-4 rounded-3xl bg-white p-5 sm:p-6 text-slate-900 shadow-2xl border border-slate-100 outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 my-auto",
+            "relative w-full max-w-[calc(100%-1rem)] sm:max-w-md gap-4 rounded-3xl bg-[var(--bg-card)] p-5 sm:p-6 text-[var(--text-main)] shadow-2xl border border-[var(--border-subtle)] outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 my-auto",
             className
           )}
           {...props}>
@@ -66,7 +66,7 @@ function DialogContent({
             <DialogPrimitive.Close
               data-slot="dialog-close"
               render={
-                <Button variant="ghost" className="absolute top-3.5 right-3.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5" size="icon-sm" />
+                <Button variant="ghost" className="absolute top-3.5 right-3.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 p-1.5" size="icon-sm" />
               }>
               <XIcon className="w-5 h-5" />
               <span className="sr-only">Close</span>

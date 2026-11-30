@@ -3,6 +3,7 @@ import SummaryCards from '../components/expense/SummaryCards';
 import { ExpenseList } from '../components/expense/ExpenseList';
 import { ExpenseFilters } from "@/components/expense/ExpenseFilters";
 import { PageHeader } from '../components/common/PageHeader';
+import { DashboardSkeleton } from '../components/common/Loader';
 import { fetchExpenses, getCachedExpensesLocally } from '../services/api';
 import { filterExpenses } from '@/lib/utils';
 
@@ -66,7 +67,7 @@ export default function Dashboard() {
       />
       
       {loading ? (
-        <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">Loading expenses...</div>
+        <DashboardSkeleton />
       ) : (
         <>
           <SummaryCards expenses={expenses} />

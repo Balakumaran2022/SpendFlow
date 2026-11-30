@@ -43,7 +43,7 @@ export function MobileBottomNav({ onAddExpense }) {
       {/* Bottom Navigation Bar */}
       <nav 
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 shadow-2xl flex items-center justify-around pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#101A2D]/95 backdrop-blur-xl border-t border-[var(--border-subtle)] shadow-2xl flex items-center justify-around pb-safe"
         style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))' }}
       >
         {/* 1. Home */}

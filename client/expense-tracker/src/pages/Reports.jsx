@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { PieChart as PieChartIcon, TrendingUp, BarChart3, Download, X, Calendar, Filter } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 import { fetchExpenses, getCachedExpensesLocally } from "../services/api";
+import { ReportsSkeleton } from "../components/common/Loader";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import {
@@ -305,7 +306,7 @@ export default function Reports() {
       )}
 
       {loading ? (
-        <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">Loading your financial reports...</div>
+        <ReportsSkeleton />
       ) : filteredExpenses.length === 0 ? (
         <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">No expenses found for this date range.</div>
       ) : (
