@@ -48,6 +48,7 @@ export function ExpenseFilters({
       search: '',
       category: 'All Categories',
       timeframe: 'All Time',
+      specificDate: '',
       fromDate: '',
       toDate: ''
     });
@@ -157,6 +158,7 @@ export function ExpenseFilters({
             onValueChange={(val) => setFilters({
               ...filters,
               timeframe: val,
+              specificDate: val === 'specific_date' ? (filters.specificDate || getLocalDateString()) : '',
               fromDate: val === 'custom' ? (filters.fromDate || getLocalDateString()) : '',
               toDate: val === 'custom' ? (filters.toDate || getLocalDateString()) : ''
             })}
@@ -189,6 +191,9 @@ export function ExpenseFilters({
               <SelectItem value="year" className="rounded-xl cursor-pointer py-2 px-3 hover:bg-slate-100 dark:hover:bg-slate-800">
                 This Year
               </SelectItem>
+              <SelectItem value="specific_date" className="rounded-xl font-semibold cursor-pointer py-2 px-3 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400">
+                Specific Date
+              </SelectItem>
               <SelectItem value="custom" className="rounded-xl font-semibold cursor-pointer py-2 px-3 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400">
                 Custom Date Range
               </SelectItem>
@@ -208,6 +213,23 @@ export function ExpenseFilters({
           )}
         </div>
       </div>
+
+      {/* Specific Date Picker */}
+      {filters.timeframe === 'specific_date' && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+          <label htmlFor="filter-specific-date" className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+            Select Date
+          </label>
+          <Input
+            id="filter-specific-date"
+            type="date"
+            value={filters.specificDate || ''}
+            max={getLocalDateString()}
+            onChange={(e) => setFilters({ ...filters, specificDate: e.target.value })}
+            className="h-10 text-xs sm:text-sm rounded-xl bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 sm:w-48"
+          />
+        </div>
+      )}
 
       {/* Custom Date Range Pickers */}
       {filters.timeframe === 'custom' && (

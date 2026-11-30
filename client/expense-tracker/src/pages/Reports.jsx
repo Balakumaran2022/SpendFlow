@@ -11,6 +11,8 @@ import {
   CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 
+import { getLocalDateString } from "@/lib/utils";
+
 const COLORS = ['#2563EB', '#10B981', '#F59E0B', '#8B5CF6', '#EC4899', '#14B8A6', '#64748B', '#F97316', '#06B6D4'];
 
 const QUICK_RANGES = [
@@ -19,7 +21,8 @@ const QUICK_RANGES = [
   { label: 'Last Month', value: 'last_month' },
   { label: 'Last 3 Months', value: 'last_3_months' },
   { label: 'This Year', value: 'this_year' },
-  { label: 'Custom', value: 'custom' },
+  { label: 'Specific Date', value: 'specific_date' },
+  { label: 'Custom Range', value: 'custom' },
 ];
 
 function getDateRange(preset) {
@@ -49,8 +52,9 @@ export default function Reports() {
   const [expenses, setExpenses] = useState(() => getCachedExpensesLocally());
   const [loading, setLoading] = useState(() => expenses.length === 0);
   const [preset, setPreset] = useState('all');
+  const [specificDate, setSpecificDate] = useState(() => getLocalDateString());
   const [customFrom, setCustomFrom] = useState('');
-  const [customTo, setCustomTo] = useState(new Date().toISOString().split('T')[0]);
+  const [customTo, setCustomTo] = useState(() => getLocalDateString());
   const [drillCategory, setDrillCategory] = useState(null); // { name, expenses }
 
   useEffect(() => {
@@ -70,10 +74,22 @@ export default function Reports() {
   // Filter expenses by date range
   const filteredExpenses = useMemo(() => {
     if (preset === 'all') return expenses;
+    if (preset === 'specific_date') {
+      if (!specificDate) return expenses;
+      const [y, m, d] = specificDate.split('-').map(Number);
+      const from = new Date(y, m - 1, d, 0, 0, 0, 0);
+      const to = new Date(y, m - 1, d, 23, 59, 59, 999);
+      return expenses.filter(e => {
+        const dt = new Date(e.date);
+        return dt >= from && dt <= to;
+      });
+    }
     if (preset === 'custom') {
       if (!customFrom) return expenses;
-      const from = new Date(customFrom + 'T00:00:00');
-      const to = new Date(customTo + 'T23:59:59');
+      const [fy, fm, fd] = customFrom.split('-').map(Number);
+      const [ty, tm, td] = (customTo || customFrom).split('-').map(Number);
+      const from = new Date(fy, fm - 1, fd, 0, 0, 0, 0);
+      const to = new Date(ty, tm - 1, td, 23, 59, 59, 999);
       return expenses.filter(e => {
         const d = new Date(e.date);
         return d >= from && d <= to;
@@ -85,7 +101,7 @@ export default function Reports() {
       const d = new Date(e.date);
       return d >= range.from && d <= range.to;
     });
-  }, [expenses, preset, customFrom, customTo]);
+  }, [expenses, preset, specificDate, customFrom, customTo]);
 
   // Category pie data
   const categoryData = filteredExpenses.reduce((acc, curr) => {
@@ -178,14 +194,14 @@ export default function Reports() {
     <div className="mx-auto max-w-7xl px-3.5 sm:px-6 py-4 sm:py-8 space-y-4 sm:space-y-6">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-6 rounded-2xl border border-slate-100 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-800/90 p-4 sm:p-6 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="bg-purple-100 p-2.5 rounded-xl flex-shrink-0">
-            <PieChartIcon className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600" />
+          <div className="bg-purple-100 dark:bg-purple-950/60 p-2.5 rounded-xl flex-shrink-0">
+            <PieChartIcon className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 dark:text-purple-400" />
           </div>
           <div>
-            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight">Financial Reports</h1>
-            <p className="text-xs sm:text-sm text-slate-500">Analyze your spending patterns.</p>
+            <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">Financial Reports</h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Analyze your spending patterns.</p>
           </div>
         </div>
         <Button
@@ -198,78 +214,89 @@ export default function Reports() {
       </div>
 
       {/* Date Filter Bar */}
-      <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
+      <div className="bg-white dark:bg-slate-800/90 rounded-2xl border border-slate-200/70 dark:border-slate-700/60 shadow-xs p-4">
         <div className="flex items-center gap-2 mb-3">
           <Filter className="w-4 h-4 text-blue-500" />
-          <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">Date Range Filter</span>
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wide">Date Range Filter</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {QUICK_RANGES.map(r => (
             <button
               key={r.value}
               onClick={() => setPreset(r.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
                 preset === r.value
                   ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600'
+                  : 'bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400'
               }`}
             >
               {r.label}
             </button>
           ))}
         </div>
+        {preset === 'specific_date' && (
+          <div className="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
+            <div className="flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-blue-500" />
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Select Date</span>
+              <Input type="date" value={specificDate} onChange={e => setSpecificDate(e.target.value)}
+                max={getLocalDateString()}
+                className="h-9 text-xs rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 w-40" />
+            </div>
+          </div>
+        )}
         {preset === 'custom' && (
-          <div className="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-slate-100">
+          <div className="flex flex-wrap items-center gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
             <div className="flex items-center gap-2">
               <Calendar className="w-4 h-4 text-slate-400" />
-              <span className="text-xs text-slate-500 font-medium">From</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">From</span>
               <Input type="date" value={customFrom} onChange={e => setCustomFrom(e.target.value)}
                 max={customTo}
-                className="h-8 text-xs rounded-lg border-slate-200 w-36" />
+                className="h-9 text-xs rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 w-36" />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-500 font-medium">To</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">To</span>
               <Input type="date" value={customTo} onChange={e => setCustomTo(e.target.value)}
-                min={customFrom} max={new Date().toISOString().split('T')[0]}
-                className="h-8 text-xs rounded-lg border-slate-200 w-36" />
+                min={customFrom} max={getLocalDateString()}
+                className="h-9 text-xs rounded-xl border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 w-36" />
             </div>
           </div>
         )}
         {preset !== 'all' && (
-          <p className="text-xs text-slate-500 mt-2">
-            Showing <span className="font-bold text-blue-600">{filteredExpenses.length}</span> expenses
-            totalling <span className="font-bold text-blue-600">₹{totalAmount.toLocaleString('en-IN')}</span>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+            Showing <span className="font-bold text-blue-600 dark:text-blue-400">{filteredExpenses.length}</span> expenses
+            totalling <span className="font-bold text-blue-600 dark:text-blue-400">₹{totalAmount.toLocaleString('en-IN')}</span>
           </p>
         )}
       </div>
 
       {/* Category Drill-Down Modal */}
       {drillCategory && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4"
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4"
           onClick={() => setDrillCategory(null)}>
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] flex flex-col"
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[80vh] flex flex-col"
             onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between p-4 border-b border-slate-100">
+            <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
               <div>
-                <h2 className="font-bold text-slate-900 text-lg">{drillCategory.name}</h2>
-                <p className="text-xs text-slate-500">{drillCategory.expenses.length} expenses · Total: <span className="font-bold text-blue-600">₹{drillCategory.total.toLocaleString('en-IN')}</span></p>
+                <h2 className="font-bold text-slate-900 dark:text-slate-100 text-lg">{drillCategory.name}</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">{drillCategory.expenses.length} expenses · Total: <span className="font-bold text-blue-600 dark:text-blue-400">₹{drillCategory.total.toLocaleString('en-IN')}</span></p>
               </div>
               <button onClick={() => setDrillCategory(null)}
-                className="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400">
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="overflow-y-auto p-4 space-y-2">
               {drillCategory.expenses.map(exp => (
-                <div key={exp._id || exp.id} className="flex items-center justify-between bg-slate-50 rounded-xl p-3">
+                <div key={exp._id || exp.id} className="flex items-center justify-between bg-slate-50 dark:bg-slate-800/80 rounded-xl p-3">
                   <div>
-                    <p className="font-semibold text-slate-800 text-sm">{exp.title}</p>
+                    <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm">{exp.title}</p>
                     <p className="text-xs text-slate-400 mt-0.5">
                       {new Date(exp.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                       {exp.description && ` · ${exp.description}`}
                     </p>
                   </div>
-                  <span className="font-black text-slate-900 text-sm">₹{Number(exp.amount).toLocaleString('en-IN')}</span>
+                  <span className="font-black text-slate-900 dark:text-slate-100 text-sm">₹{Number(exp.amount).toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>
@@ -278,30 +305,30 @@ export default function Reports() {
       )}
 
       {loading ? (
-        <div className="py-12 text-center text-slate-500 font-medium">Loading your financial reports...</div>
+        <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">Loading your financial reports...</div>
       ) : filteredExpenses.length === 0 ? (
-        <div className="py-12 text-center text-slate-500 font-medium">No expenses found for this date range.</div>
+        <div className="py-12 text-center text-slate-500 dark:text-slate-400 font-medium">No expenses found for this date range.</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
           {/* Monthly Trends Bar Chart */}
-          <Card className="rounded-2xl border border-slate-100 shadow-sm bg-white overflow-hidden">
-            <CardHeader className="bg-slate-50/60 border-b border-slate-100 p-4 sm:p-5 flex flex-row items-center gap-3">
+          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
+            <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5 flex flex-row items-center gap-3">
               <TrendingUp className="w-5 h-5 text-emerald-500 flex-shrink-0" />
               <div>
-                <CardTitle className="text-base sm:text-lg font-bold">Monthly Trends</CardTitle>
-                <CardDescription className="text-xs">Your spending over time</CardDescription>
+                <CardTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">Monthly Trends</CardTitle>
+                <CardDescription className="text-xs dark:text-slate-400">Your spending over time</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="p-3 sm:p-6 h-[280px] sm:h-[340px]">
               <ResponsiveContainer width="100%" height="100%" minWidth={100} minHeight={200}>
                 <BarChart data={monthlyData} margin={{ top: 15, right: 10, left: -15, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#33415533" />
                   <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 10 }} dy={5} />
                   <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b', fontSize: 11 }} width={55}
                     tickFormatter={(v) => v >= 1000 ? `₹${(v / 1000).toFixed(1)}k` : `₹${v}`} />
-                  <Tooltip cursor={{ fill: '#f8fafc' }}
-                    contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
+                  <Tooltip cursor={{ fill: '#3341551a' }}
+                    contentStyle={{ borderRadius: '12px', border: '1px solid #334155', backgroundColor: '#0f172a', color: '#f8fafc', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
                     formatter={(value) => [`₹${Number(value).toLocaleString('en-IN')}`, 'Total Spent']} />
                   <Bar dataKey="total" fill="#2563EB" radius={[6, 6, 0, 0]} barSize={32} />
                 </BarChart>
@@ -310,12 +337,12 @@ export default function Reports() {
           </Card>
 
           {/* Category Breakdown Pie Chart — clickable */}
-          <Card className="rounded-2xl border border-slate-100 shadow-sm bg-white overflow-hidden">
-            <CardHeader className="bg-slate-50/60 border-b border-slate-100 p-4 sm:p-5 flex flex-row items-center gap-3">
+          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
+            <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5 flex flex-row items-center gap-3">
               <BarChart3 className="w-5 h-5 text-purple-500 flex-shrink-0" />
               <div>
-                <CardTitle className="text-base sm:text-lg font-bold">Category Breakdown</CardTitle>
-                <CardDescription className="text-xs">Click a slice to see expenses in that category</CardDescription>
+                <CardTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">Category Breakdown</CardTitle>
+                <CardDescription className="text-xs dark:text-slate-400">Click a slice to see expenses in that category</CardDescription>
               </div>
             </CardHeader>
             <CardContent className="p-3 sm:p-6 h-[280px] sm:h-[340px]">
@@ -335,7 +362,7 @@ export default function Reports() {
                     ))}
                   </Pie>
                   <Tooltip
-                    contentStyle={{ borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 4px 12px rgba(0,0,0,0.08)' }}
+                    contentStyle={{ borderRadius: '12px', border: '1px solid #334155', backgroundColor: '#0f172a', color: '#f8fafc', boxShadow: '0 4px 12px rgba(0,0,0,0.2)' }}
                     formatter={(value) => [`₹${Number(value).toLocaleString('en-IN')}`, 'Spent']}
                   />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
@@ -345,10 +372,10 @@ export default function Reports() {
           </Card>
 
           {/* Category Summary Cards */}
-          <Card className="rounded-2xl border border-slate-100 shadow-sm bg-white overflow-hidden lg:col-span-2">
-            <CardHeader className="bg-slate-50/60 border-b border-slate-100 p-4 sm:p-5">
-              <CardTitle className="text-base sm:text-lg font-bold">Category Summary</CardTitle>
-              <CardDescription className="text-xs">Click any row to see detailed expenses</CardDescription>
+          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden lg:col-span-2">
+            <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5">
+              <CardTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">Category Summary</CardTitle>
+              <CardDescription className="text-xs dark:text-slate-400">Click any row to see detailed expenses</CardDescription>
             </CardHeader>
             <CardContent className="p-4">
               <div className="space-y-2">
@@ -356,15 +383,15 @@ export default function Reports() {
                   const pct = ((cat.value / (totalAmount || 1)) * 100).toFixed(1);
                   return (
                     <button key={cat.name} onClick={() => handlePieClick(cat)}
-                      className="w-full flex items-center gap-3 bg-slate-50 hover:bg-blue-50 rounded-xl p-3 transition-all group text-left">
+                      className="w-full flex items-center gap-3 bg-slate-50 dark:bg-slate-900/70 hover:bg-blue-50 dark:hover:bg-slate-700/60 rounded-xl p-3 transition-all group text-left cursor-pointer">
                       <div className="w-3 h-3 rounded-full flex-shrink-0" style={{ backgroundColor: COLORS[idx % COLORS.length] }} />
-                      <span className="font-semibold text-slate-700 text-sm flex-1">{cat.name}</span>
+                      <span className="font-semibold text-slate-700 dark:text-slate-200 text-sm flex-1">{cat.name}</span>
                       <div className="flex items-center gap-3">
-                        <div className="hidden sm:block w-32 bg-slate-200 rounded-full h-1.5">
+                        <div className="hidden sm:block w-32 bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
                           <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, backgroundColor: COLORS[idx % COLORS.length] }} />
                         </div>
-                        <span className="text-xs text-slate-500 w-10 text-right">{pct}%</span>
-                        <span className="font-black text-slate-900 text-sm w-24 text-right">₹{cat.value.toLocaleString('en-IN')}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400 w-10 text-right">{pct}%</span>
+                        <span className="font-black text-slate-900 dark:text-slate-100 text-sm w-24 text-right">₹{cat.value.toLocaleString('en-IN')}</span>
                       </div>
                     </button>
                   );

@@ -73,6 +73,13 @@ export function filterExpenses(expenses = [], filters = {}) {
       } else if (filters.timeframe === 'year') {
         const firstDayOfYear = new Date(today.getFullYear(), 0, 1);
         if (expDate < firstDayOfYear) return false;
+      } else if (filters.timeframe === 'specific_date') {
+        if (filters.specificDate) {
+          const [y, m, d] = filters.specificDate.split('-').map(Number);
+          const start = new Date(y, m - 1, d, 0, 0, 0, 0);
+          const end = new Date(y, m - 1, d, 23, 59, 59, 999);
+          if (expDate < start || expDate > end) return false;
+        }
       } else if (filters.timeframe === 'custom') {
         if (filters.fromDate) {
           const [y, m, d] = filters.fromDate.split('-').map(Number);
