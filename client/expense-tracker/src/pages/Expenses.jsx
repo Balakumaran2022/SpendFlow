@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { ExpenseList } from "../components/expense/ExpenseList";
 import { ExpenseFilters } from "../components/expense/ExpenseFilters";
 import { PageHeader } from "../components/common/PageHeader";
@@ -6,16 +7,24 @@ import { fetchExpenses, getCachedExpensesLocally } from "../services/api";
 import { filterExpenses } from "@/lib/utils";
 
 export default function Expenses() {
+  const [searchParams] = useSearchParams();
   // INSTANT 0ms LOAD FROM LOCAL CACHE
   const [expenses, setExpenses] = useState(() => getCachedExpensesLocally());
   const [loading, setLoading] = useState(() => expenses.length === 0);
   const [filters, setFilters] = useState({
-    search: '',
+    search: searchParams.get('q') || '',
     category: 'All Categories',
     timeframe: 'All Time',
     fromDate: '',
     toDate: ''
   });
+
+  useEffect(() => {
+    const q = searchParams.get('q');
+    if (q !== null) {
+      setFilters(prev => ({ ...prev, search: q }));
+    }
+  }, [searchParams]);
 
   const loadExpenses = async (force = false) => {
     try {

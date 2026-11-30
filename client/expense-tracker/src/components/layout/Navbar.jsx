@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Search, LogOut, Wallet, Sun, Moon } from 'lucide-react';
 import { Input } from '../ui/input';
 import { useAuth } from '../../context/AuthContext';
@@ -6,7 +8,14 @@ import { useTheme } from '../../context/ThemeContext';
 export function Navbar() {
   const { user, logout } = useAuth();
   const { theme, toggle } = useTheme();
+  const navigate = useNavigate();
+  const [globalSearch, setGlobalSearch] = useState('');
   const userName = user?.name || user?.email?.split('@')[0] || 'User';
+
+  const handleGlobalSearch = (e) => {
+    e.preventDefault();
+    navigate(globalSearch.trim() ? `/expenses?q=${encodeURIComponent(globalSearch.trim())}` : '/expenses');
+  };
 
   return (
     <nav className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40 w-full shadow-xs transition-colors duration-200">
@@ -29,13 +38,15 @@ export function Navbar() {
             </div>
 
             {/* Global Search */}
-            <div className="hidden md:flex items-center relative w-64">
+            <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center relative w-64">
               <Search className="w-4 h-4 absolute left-3 text-slate-400" />
               <Input 
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Search expenses..." 
                 className="pl-9 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus-visible:ring-blue-500/20 rounded-full h-9 text-xs sm:text-sm"
               />
-            </div>
+            </form>
           </div>
           
           {/* Right Header Actions */}

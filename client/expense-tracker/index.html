@@ -25,6 +25,15 @@
     <link rel="manifest" href="/manifest.json" />
 
     <title>SpendFlow | Smart Expense Tracker</title>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('spendflow_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
