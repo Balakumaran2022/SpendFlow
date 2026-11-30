@@ -24,13 +24,14 @@
     <!-- Manifest -->
     <link rel="manifest" href="/manifest.json" />
 
-    <title>Expensio | Smart Expense Tracker</title>
+    <title>EXPENSIO — Smart Money. Smarter Life.</title>
     <script>
       (function () {
         try {
-          if (localStorage.getItem('spendflow_theme') === 'dark') {
-            document.documentElement.classList.add('dark');
-          }
+          var custom = localStorage.getItem('expensio_customization');
+          var mode = custom ? (JSON.parse(custom).mode || 'dark') : (localStorage.getItem('spendflow_theme') || 'dark');
+          var isDark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
         } catch (e) {}
       })();
     </script>

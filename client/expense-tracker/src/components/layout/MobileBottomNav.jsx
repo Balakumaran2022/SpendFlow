@@ -9,7 +9,8 @@ import {
   PiggyBank, 
   Trash2, 
   X, 
-  ChevronRight 
+  ChevronRight,
+  Palette
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -26,7 +27,8 @@ export function MobileBottomNav({ onAddExpense }) {
   const isMoreActive = 
     location.pathname === '/more' || 
     location.pathname === '/budget' || 
-    location.pathname === '/bulk-delete';
+    location.pathname === '/bulk-delete' ||
+    location.pathname === '/settings';
 
   const handleMoreClick = (e) => {
     e.preventDefault();
@@ -217,6 +219,39 @@ export function MobileBottomNav({ onAddExpense }) {
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                       Filter & delete multiple expense records
+                    </p>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+              {/* 3. Appearance & Settings */}
+              <button
+                type="button"
+                onClick={() => handleNavigate('/settings')}
+                className={cn(
+                  "w-full flex items-center justify-between p-3.5 rounded-2xl border transition-all text-left group",
+                  location.pathname === '/settings'
+                    ? "bg-blue-50/80 dark:bg-blue-950/40 border-blue-200 dark:border-blue-900/60"
+                    : "bg-slate-50/80 dark:bg-slate-800/60 border-[var(--border-subtle)] hover:bg-slate-100 dark:hover:bg-slate-800"
+                )}
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <Palette className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                        Appearance & Themes
+                      </span>
+                      {location.pathname === '/settings' && (
+                        <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/50 px-1.5 py-0.5 rounded-md">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      12 color presets, accent colors & layout
                     </p>
                   </div>
                 </div>

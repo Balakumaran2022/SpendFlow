@@ -375,3 +375,39 @@ button:active:not(:disabled),
 html {
   transition: background-color 200ms ease, color 200ms ease;
 }
+
+/* ─── Appearance Customization Modes ─────────────── */
+[data-card-style="flat"] [data-slot="card"] {
+  box-shadow: none !important;
+}
+
+[data-card-style="elevated"] [data-slot="card"] {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+.dark[data-card-style="elevated"] [data-slot="card"] {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+}
+
+[data-card-style="glass"] [data-slot="card"] {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: rgba(255, 255, 255, 0.78) !important;
+}
+.dark[data-card-style="glass"] [data-slot="card"] {
+  background-color: rgba(22, 34, 56, 0.72) !important;
+}
+
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+[data-card-style] [data-slot="card"] {
+  border-radius: var(--radius-card, 1rem);
+}
+
+[data-density="compact"] main {
+  font-size: 0.94rem;
+}

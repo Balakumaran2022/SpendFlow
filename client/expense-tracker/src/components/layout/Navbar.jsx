@@ -19,7 +19,7 @@ export function Navbar() {
   };
 
   return (
-    <nav className="bg-white dark:bg-[#101A2D] border-b border-[var(--border-subtle)] sticky top-0 z-40 w-full shadow-xs transition-colors duration-200">
+    <nav className="bg-[var(--bg-header)] border-b border-[var(--border-subtle)] sticky top-0 z-40 w-full shadow-xs transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6">
         <div className="flex justify-between items-center h-14 sm:h-16 gap-2">
           

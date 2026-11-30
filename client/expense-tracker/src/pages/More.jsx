@@ -1,9 +1,18 @@
 import { Link } from 'react-router-dom';
-import { PiggyBank, Trash2, ChevronRight, Sparkles, ShieldAlert } from 'lucide-react';
+import { PiggyBank, Trash2, ChevronRight, Sparkles, Palette } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
 
 export default function More() {
   const menuItems = [
+    {
+      title: 'Appearance & Settings',
+      description: 'Customize 12 color themes, dark/light mode, accent colors & layout.',
+      path: '/settings',
+      icon: Palette,
+      color: 'text-blue-600 dark:text-blue-400',
+      bg: 'bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50',
+      badge: 'Themes'
+    },
     {
       title: 'Monthly Budget',
       description: 'Set and track your monthly spending limits and progress.',

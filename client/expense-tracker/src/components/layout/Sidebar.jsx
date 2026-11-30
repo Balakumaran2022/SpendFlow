@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Receipt, PieChart, Trash2, Plus, LogOut, PiggyBank } from 'lucide-react';
+import { Home, Receipt, PieChart, Trash2, Plus, LogOut, PiggyBank, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '../../context/AuthContext';
 
@@ -13,10 +13,11 @@ export function Sidebar({ onAddExpense }) {
     { name: 'Reports',   icon: PieChart,  path: '/reports' },
     { name: 'Budget',    icon: PiggyBank, path: '/budget' },
     { name: 'Bulk Delete',icon: Trash2,   path: '/bulk-delete' },
+    { name: 'Appearance & Settings', icon: Settings, path: '/settings' },
   ];
 
   return (
-    <aside className="w-64 bg-white dark:bg-[#0D1527] border-r border-[var(--border-subtle)] hidden md:flex flex-col min-h-[calc(100vh-4rem)] p-4 justify-between transition-colors duration-200">
+    <aside className="w-64 bg-[var(--bg-sidebar)] border-r border-[var(--border-subtle)] hidden md:flex flex-col min-h-[calc(100vh-4rem)] p-4 justify-between transition-colors duration-200">
       <div className="space-y-4">
         {/* Add Expense Desktop Sidebar Action */}
         <button

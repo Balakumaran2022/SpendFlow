@@ -6,6 +6,7 @@ import Reports from '../pages/Reports';
 import BulkDelete from '../pages/BulkDelete';
 import Budget from '../pages/Budget';
 import More from '../pages/More';
+import Settings from '../pages/Settings';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
 import { NotFound } from '../pages/NotFound';
@@ -39,6 +40,7 @@ export function AppRoutes() {
         <Route path="budget" element={<Budget />} />
         <Route path="bulk-delete" element={<BulkDelete />} />
         <Route path="more" element={<More />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
