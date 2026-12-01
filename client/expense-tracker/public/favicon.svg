@@ -1,29 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="expBg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#3B82F6" />
-      <stop offset="50%" stop-color="#2563EB" />
-      <stop offset="100%" stop-color="#4F46E5" />
-    </linearGradient>
-    <linearGradient id="expSheen" x1="64" y1="4" x2="64" y2="68" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="expPulse" x1="48" y1="64" x2="96" y2="42" gradientUnits="userSpaceOnUse">
+    <linearGradient id="walletBody" x1="22" y1="30" x2="108" y2="104" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38BDF8" />
-      <stop offset="100%" stop-color="#E0F2FE" />
+      <stop offset="45%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <linearGradient id="walletFlap" x1="30" y1="12" x2="94" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="24" y1="106" x2="92" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="45%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="coinGold" x1="12" y1="68" x2="36" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="55%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
     </linearGradient>
   </defs>
 
-  <!-- Crisp Squircle Base -->
-  <rect x="4" y="4" width="120" height="120" rx="32" fill="url(#expBg)" />
-  <rect x="5.5" y="5.5" width="117" height="117" rx="30.5" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
-  <path d="M36 5 H92 C108 5 123 20 123 36 V48 C94 38 34 38 5 48 V36 C5 20 20 5 36 5 Z" fill="url(#expSheen)" />
+  <!-- Back Card Flaps -->
+  <path d="M32 34L84 14C88.5 12.2 93.5 14.8 95 19.4L99 32H32Z" fill="url(#walletFlap)" opacity="0.92" />
+  <path d="M36 34L94 22C98.2 21.1 102.3 24 103 28.2L104 34H36Z" fill="#0EA5E9" opacity="0.85" />
 
-  <!-- Ultra-Sharp Geometric 'E' Monogram -->
-  <path d="M38 38C38 34.6863 40.6863 32 44 32H84C87.3137 32 90 34.6863 90 38C90 41.3137 87.3137 44 84 44H50V84H84C87.3137 84 90 86.6863 90 90C90 93.3137 87.3137 96 84 96H44C40.6863 96 38 93.3137 38 90V38Z" fill="#FFFFFF" />
+  <!-- Main Wallet Body -->
+  <rect x="26" y="32" width="84" height="68" rx="18" fill="url(#walletBody)" />
+  <rect x="27" y="33" width="82" height="66" rx="17" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
 
-  <!-- Dynamic Flow Bar & Spark -->
-  <path d="M56 64H74L85 52" stroke="url(#expPulse)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="89" cy="48" r="5.5" fill="#38BDF8" />
+  <!-- Subtle Inner 'E' Cutout on Wallet -->
+  <path d="M48 48H82C84.2 48 86 49.8 86 52C86 54.2 84.2 56 82 56H56V62H76C78.2 62 80 63.8 80 66C80 68.2 78.2 70 76 70H56V76H82C84.2 76 86 77.8 86 80C86 82.2 84.2 84 82 84H48C45.8 84 44 82.2 44 80V52C44 49.8 45.8 48 48 48Z" fill="rgba(15,23,42,0.22)" />
+
+  <!-- Wallet Clasp Tab & Button -->
+  <rect x="92" y="54" width="24" height="22" rx="11" fill="#1D4ED8" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+  <circle cx="101" cy="65" r="4.5" fill="#F8FAFC" />
+
+  <!-- Stacked Rupee Coins -->
+  <ellipse cx="24" cy="100" rx="13" ry="6" fill="#B45309" />
+  <ellipse cx="24" cy="96" rx="13" ry="6" fill="#D97706" />
+  <ellipse cx="24" cy="92" rx="13" ry="6" fill="#F59E0B" />
+  <ellipse cx="24" cy="88" rx="13" ry="6" fill="#D97706" />
+  <ellipse cx="24" cy="83" rx="13" ry="6.5" fill="url(#coinGold)" stroke="#FEF08A" stroke-width="1" />
+  <text x="24" y="86.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="10" fill="#92400E">₹</text>
+
+  <!-- Upward Growth Arrow -->
+  <path d="M28 106C52 103 73 91 88 67" stroke="url(#arrowGrad)" stroke-width="8" stroke-linecap="round" />
+  <path d="M77 67L91 61L92 76" fill="#34D399" />
+
+  <!-- 3 Emerald Sparks -->
+  <path d="M104 26L107 14" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M111 31L120 22" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" />
+  <path d="M114 38L124 36" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" />
 </svg>
