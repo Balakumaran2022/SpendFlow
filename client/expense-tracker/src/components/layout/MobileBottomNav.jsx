@@ -45,18 +45,19 @@ export function MobileBottomNav({ onAddExpense }) {
       {/* Bottom Navigation Bar */}
       <nav 
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#101A2D]/95 backdrop-blur-xl border-t border-[var(--border-subtle)] shadow-2xl flex items-center justify-around pb-safe"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--bg-header)]/95 backdrop-blur-xl border-t border-[var(--border-subtle)] shadow-2xl flex items-center justify-around pb-safe"
         style={{ paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom, 0px))' }}
       >
         {/* 1. Home */}
         <Link
           to="/"
           aria-current={location.pathname === '/' ? 'page' : undefined}
+          style={location.pathname === '/' ? { color: 'var(--accent-primary)' } : undefined}
           className={cn(
             'flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl transition-all text-[11px] font-semibold flex-1 min-w-[56px] min-h-[48px]',
             location.pathname === '/' 
-              ? 'text-blue-600 dark:text-blue-400 font-bold' 
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'font-bold' 
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
           )}
         >
           <Home className={cn('w-5 h-5 shrink-0 transition-transform', location.pathname === '/' && 'scale-110')} />
@@ -67,11 +68,12 @@ export function MobileBottomNav({ onAddExpense }) {
         <Link
           to="/expenses"
           aria-current={location.pathname === '/expenses' ? 'page' : undefined}
+          style={location.pathname === '/expenses' ? { color: 'var(--accent-primary)' } : undefined}
           className={cn(
             'flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl transition-all text-[11px] font-semibold flex-1 min-w-[56px] min-h-[48px]',
             location.pathname === '/expenses' 
-              ? 'text-blue-600 dark:text-blue-400 font-bold' 
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'font-bold' 
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
           )}
         >
           <Receipt className={cn('w-5 h-5 shrink-0 transition-transform', location.pathname === '/expenses' && 'scale-110')} />
@@ -83,8 +85,8 @@ export function MobileBottomNav({ onAddExpense }) {
           type="button"
           onClick={onAddExpense}
           aria-label="Add New Expense"
-          style={{ background: 'linear-gradient(135deg, #2563eb 0%, #7c3aed 100%)' }}
-          className="flex items-center justify-center -mt-5 mx-1.5 rounded-full p-3.5 shadow-lg shadow-blue-500/35 border-2 border-white dark:border-slate-900 active:scale-95 transition-all cursor-pointer shrink-0"
+          style={{ backgroundColor: 'var(--accent-primary)' }}
+          className="flex items-center justify-center -mt-5 mx-1.5 rounded-full p-3.5 shadow-lg border-2 border-[var(--bg-header)] active:scale-95 transition-all cursor-pointer shrink-0"
         >
           <Plus className="w-5 h-5 stroke-[3] text-white" />
         </button>
@@ -93,11 +95,12 @@ export function MobileBottomNav({ onAddExpense }) {
         <Link
           to="/reports"
           aria-current={location.pathname === '/reports' ? 'page' : undefined}
+          style={location.pathname === '/reports' ? { color: 'var(--accent-primary)' } : undefined}
           className={cn(
             'flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl transition-all text-[11px] font-semibold flex-1 min-w-[56px] min-h-[48px]',
             location.pathname === '/reports' 
-              ? 'text-blue-600 dark:text-blue-400 font-bold' 
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'font-bold' 
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
           )}
         >
           <PieChart className={cn('w-5 h-5 shrink-0 transition-transform', location.pathname === '/reports' && 'scale-110')} />
@@ -110,11 +113,12 @@ export function MobileBottomNav({ onAddExpense }) {
           onClick={handleMoreClick}
           aria-expanded={isSheetOpen}
           aria-label="More Features"
+          style={(isMoreActive || isSheetOpen) ? { color: 'var(--accent-primary)' } : undefined}
           className={cn(
             'flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl transition-all text-[11px] font-semibold flex-1 min-w-[56px] min-h-[48px] cursor-pointer',
             isMoreActive || isSheetOpen
-              ? 'text-blue-600 dark:text-blue-400 font-bold' 
-              : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'font-bold' 
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-main)]'
           )}
         >
           <MoreHorizontal className={cn('w-5 h-5 shrink-0 transition-transform', (isMoreActive || isSheetOpen) && 'scale-110')} />

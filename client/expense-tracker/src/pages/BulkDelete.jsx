@@ -233,7 +233,7 @@ export default function BulkDelete() {
       </div>
 
       {/* Date Filter & Options Card */}
-      <Card className="rounded-2xl border border-[var(--border-subtle)] shadow-xs bg-white dark:bg-[#162238] overflow-hidden">
+      <Card className="pt-0 rounded-2xl border border-[var(--border-subtle)] shadow-xs bg-white dark:bg-[#162238] overflow-hidden">
         <CardHeader className="bg-[#F8FAFC] dark:bg-[#101A2D] border-b border-[var(--border-subtle)] p-4 sm:p-5">
           <CardTitle className="text-sm sm:text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC] flex items-center gap-2">
             <Filter className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6] shrink-0" />

@@ -313,7 +313,7 @@ export default function Reports() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
 
           {/* Monthly Trends Bar Chart */}
-          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
+          <Card className="pt-0 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
             <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5 flex flex-row items-center gap-3">
               <TrendingUp className="w-5 h-5 text-emerald-500 flex-shrink-0" />
               <div>
@@ -338,7 +338,7 @@ export default function Reports() {
           </Card>
 
           {/* Category Breakdown Pie Chart — clickable */}
-          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
+          <Card className="pt-0 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden">
             <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5 flex flex-row items-center gap-3">
               <BarChart3 className="w-5 h-5 text-purple-500 flex-shrink-0" />
               <div>
@@ -373,7 +373,7 @@ export default function Reports() {
           </Card>
 
           {/* Category Summary Cards */}
-          <Card className="rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden lg:col-span-2">
+          <Card className="pt-0 rounded-2xl border border-slate-200/70 dark:border-slate-800 shadow-xs bg-white dark:bg-slate-800/90 overflow-hidden lg:col-span-2">
             <CardHeader className="bg-slate-50/60 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-800 p-4 sm:p-5">
               <CardTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100">Category Summary</CardTitle>
               <CardDescription className="text-xs dark:text-slate-400">Click any row to see detailed expenses</CardDescription>

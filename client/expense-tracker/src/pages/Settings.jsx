@@ -66,8 +66,8 @@ export default function Settings() {
 
       {/* Header */}
       <div className="flex items-center gap-3">
-        <div className="p-2.5 sm:p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-[var(--border-subtle)]">
-          <SettingsIcon className="w-6 h-6 text-[#2563EB] dark:text-[#3B82F6]" />
+        <div className="p-2.5 sm:p-3 rounded-2xl bg-[var(--bg-card)] border border-[var(--border-subtle)] shadow-xs">
+          <SettingsIcon className="w-6 h-6" style={{ color: 'var(--accent-primary)' }} />
         </div>
         <div>
           <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-main)]">
@@ -404,8 +404,8 @@ export default function Settings() {
       )}
 
       {activeTab === 'notifications' && (
-        <Card className="rounded-2xl border border-[var(--border-subtle)] shadow-xs bg-[var(--bg-card)] overflow-hidden max-w-2xl">
-          <CardHeader className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] pb-4">
+        <Card className="pt-0 rounded-2xl border border-[var(--border-subtle)] shadow-xs bg-[var(--bg-card)] overflow-hidden max-w-2xl">
+          <CardHeader className="bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)] py-4">
             <CardTitle className="text-base sm:text-lg font-bold">Notification Preferences</CardTitle>
             <CardDescription className="text-xs text-[var(--text-secondary)]">Choose what alerts you want to receive.</CardDescription>
           </CardHeader>
@@ -415,14 +415,14 @@ export default function Settings() {
                 <p className="font-semibold text-sm text-[var(--text-main)]">Email Alerts</p>
                 <p className="text-xs text-[var(--text-secondary)]">Receive weekly expense summaries</p>
               </div>
-              <input type="checkbox" defaultChecked className="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+              <input type="checkbox" defaultChecked style={{ accentColor: 'var(--accent-primary)' }} className="w-4 h-4 rounded cursor-pointer" />
             </div>
             <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
               <div>
                 <p className="font-semibold text-sm text-[var(--text-main)]">Budget Warnings</p>
                 <p className="text-xs text-[var(--text-secondary)]">Get alerted when monthly spending exceeds 80%</p>
               </div>
-              <input type="checkbox" defaultChecked className="w-4 h-4 accent-blue-600 rounded cursor-pointer" />
+              <input type="checkbox" defaultChecked style={{ accentColor: 'var(--accent-primary)' }} className="w-4 h-4 rounded cursor-pointer" />
             </div>
           </CardContent>
         </Card>
